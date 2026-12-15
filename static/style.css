@@ -1,0 +1,510 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #020f33;
+    color: rgba(12, 11, 14, 0.863);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    text-align: left;
+    color: #00a8e1;
+    margin-bottom: 30px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    height: 180px;
+    margin-bottom: 30px;
+}
+
+/* Logo */
+.header-logo {
+    width: 220px;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.header-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Movie Posters */
+.poster-banner {
+    flex: 1;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-width: 0;
+}
+
+.poster-banner img {
+    width: 19%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.poster-banner img:hover {
+    transform: scale(1.05);
+}
+
+/* KPI Cards */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 220px);
+    justify-content: start;
+    gap: 16px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, #1b2838, #223449);
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-align: left;
+    width: 220px;
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid #263c50;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card h2 {
+    font-size: 15px;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+}
+
+.card h3 {
+    font-size: 23px;
+    color: #00a8e1;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Latest Movies and TV Shows */
+.top-lists-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.top-list {
+    background-color: #1b2838;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    font-size: 20px;
+    min-width: 0;
+}
+
+.top-list h2 {
+    color: #00a8e1;
+}
+
+.top-list p {
+    color: white;
+    border-bottom: 1px solid #34495e;
+    padding: 8px 0;
+}
+
+/* Charts */
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(4, 700px);
+    grid-auto-flow: row;
+    row-gap: 10px;
+    column-gap: 12px;
+    margin-top: 25px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 15px;
+}
+
+
+/* Individual Graph Boxes */
+.chart-container {
+    background: linear-gradient(145deg, #102b35, #0b2029);
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 0 10px rgba(0, 212, 255, 0.04);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* Glowing Border on Hover */
+.chart-container:hover {
+    border-color: #00d4ff;
+    box-shadow:
+        0 0 8px rgba(0, 212, 255, 0.4),
+        0 0 20px rgba(0, 212, 255, 0.18);
+    transform: translateY(-4px);
+}
+
+/* Graph Heading */
+.chart-container h2 {
+    color: #00d4ff;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Graph Image */
+.chart-container img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+
+/* Filters */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+form select {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 8px;
+    width: 200px;
+    cursor: pointer;
+    margin-right: 15px;
+    background-color: #00a8e1;
+    color: white;
+    border: none;
+}
+
+form select option {
+    background-color: #1b2838;
+    color: white;
+}
+
+form label {
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+form button {
+    padding: 12px 22px;
+    font-size: 16px;
+    background-color: #00a8e1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #0086b3;
+}
+
+/* Surprise Me Section */
+.surprise-section {
+    background: linear-gradient(135deg, #1b2838, #223449);
+    padding: 25px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    border: 1px solid #263c50;
+    text-align: center;
+}
+
+.surprise-section h2 {
+    color: #00a8e1;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.surprise-section p {
+    color: #a9b7c6;
+    font-size: 15px;
+}
+
+.surprise-section button {
+    background-color: #00a8e1;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.surprise-section button:hover {
+    background-color: #0086b3;
+}
+
+.surprise-result {
+    background-color: #0f171e;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.surprise-result h3 {
+    color: #00d4ff;
+    font-size: 22px;
+}
+
+/* Quick Content Search */
+.search-section {
+    background: linear-gradient(145deg, #1b2838, #223449);
+    padding: 25px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    border: 1px solid #263c50;
+}
+
+.search-section h2 {
+    color: #00a8e1;
+    margin-bottom: 15px;
+}
+
+.search-section input {
+    width: 75%;
+    padding: 12px;
+    border: 1px solid #263c50;
+    border-radius: 8px;
+    background: #0f171e;
+    color: white;
+    font-size: 15px;
+}
+
+.search-section button {
+    padding: 12px 22px;
+    background: #00a8e1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search-result {
+    background: #0f171e;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #00a8e1;
+}
+
+.search-result h3 {
+    color: #00d4ff;
+}
+
+.search-result p {
+    color: #a9b7c6;
+    margin: 6px 0;
+}
+   
+/* Responsive Design */
+@media (max-width: 1000px) {
+    .charts-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 18px;
+    }
+
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .top-lists-container {
+        grid-template-columns: 1fr;
+    }
+
+    .header-logo {
+        width: 250px;
+    }
+}
+
+@media (max-width: 450px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 220px);
+    }
+
+    .header-logo {
+        width: 100%;
+    }
+}
+
+/* Search and Surprise Layout */
+.tools-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+    margin: 25px 0;
+}
+
+.tools-container .search-section,
+.tools-container .surprise-section {
+    margin: 0;
+    min-width: 0;
+    height: 100%;
+}
+
+@media (max-width: 768px) {
+    .tools-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.card h2 i {
+    color: #00a8e1;
+    font-size: 16px;
+    margin-right: 6px;
+    display: inline-block
+}
+
+
+/* KPI Cards with Cinematic Side Image */
+.overview-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.overview-container .cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 0;
+}
+
+.overview-container .card {
+    width: 100%;
+}
+
+.side-visual {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.side-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .overview-container {
+        grid-template-columns: 1fr;
+    }
+
+    .side-visual {
+        height: 250px;
+    }
+}
+
+
+/* Surprise Me Box */
+.surprise-section,
+.top-list {
+    background: linear-gradient(145deg, #102b35, #0b2029);
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 0 10px rgba(0, 212, 255, 0.04);
+    transition: all 0.3s ease;
+}
+
+/* Hover Glow */
+.surprise-section:hover,
+.top-list:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.3);
+    transform: translateY(-4px);
+}
+
+/* Section Headings */
+.surprise-section h2,
+.top-list h2 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+}
+
+/* List Text */
+.top-list p {
+    border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+    padding: 8px 0;
+}
+ 
+
+/* Quick Search and KPI Card Boxes */
+.search-section,
+.cards-container .card {
+    background: linear-gradient(145deg, #102b35, #0b2029);
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 0 10px rgba(0, 212, 255, 0.04);
+    transition: all 0.3s ease;
+}
+
+/* Hover Glow Effect */
+.search-section:hover,
+.cards-container .card:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.3);
+    transform: translateY(-4px);
+}
+
+/* Section Headings */
+.search-section h2,
+.cards-container .card h2 {
+    color: #00d4ff;
+}
+
+/* KPI Values */
+.cards-container .card h3 {
+    color: white;
+}

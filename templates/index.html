@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon Prime Dashboard</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+
+        <div class="header-logo">
+            <img src="{{ url_for('static', filename='dashboard_logo.png') }}"
+                 alt="Amazon Prime Dashboard">
+        </div>
+
+        <div class="poster-banner">
+            <img src="{{ url_for('static', filename='poster1.jpg') }}" alt="Jailer">
+            <img src="{{ url_for('static', filename='poster2.jpg') }}" alt="96">
+            <img src="{{ url_for('static', filename='poster3.jpg') }}" alt="Leo">
+            <img src="{{ url_for('static', filename='poster4.jpg') }}" alt="Varisu">
+            <img src="{{ url_for('static', filename='poster5.jpg') }}" alt="Kalki">
+        </div>
+
+    </div>
+
+    <!-- Filters -->
+    <form method="GET" action="/">
+
+        <label for="type">Content Type:</label>
+
+        <select name="type" id="type" onchange="this.form.submit()">
+            <option value="All" {% if selected_type == "All" %}selected{% endif %}>All</option>
+            <option value="Movie" {% if selected_type == "Movie" %}selected{% endif %}>Movies</option>
+            <option value="TV Show" {% if selected_type == "TV Show" %}selected{% endif %}>TV Shows</option>
+        </select>
+
+        <label for="genre">Genre:</label>
+
+        <select name="genre" id="genre" onchange="this.form.submit()">
+            <option value="All">All Genres</option>
+            <option value="Drama" {% if selected_genre == "Drama" %}selected{% endif %}>Drama</option>
+            <option value="Romance" {% if selected_genre == "Romance" %}selected{% endif %}>Romance</option>
+            <option value="Comedy" {% if selected_genre == "Comedy" %}selected{% endif %}>Comedy</option>
+            <option value="Action" {% if selected_genre == "Action" %}selected{% endif %}>Action</option>
+            <option value="Thriller" {% if selected_genre == "Thriller" %}selected{% endif %}>Thriller</option>
+        </select>
+
+        <label for="year">Release Year:</label>
+
+        <select name="year" id="year" onchange="this.form.submit()">
+            <option value="All">All Years</option>
+            {% for year in years %}
+                <option value="{{ year }}" {% if selected_year == year|string %}selected{% endif %}>
+                    {{ year }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="country">Country:</label>
+
+        <select name="country" id="country" onchange="this.form.submit()">
+            <option value="All">All Countries</option>
+            {% for country in countries %}
+                <option value="{{ country }}" {% if selected_country == country %}selected{% endif %}>
+                    {{ country }}
+                </option>
+            {% endfor %}
+        </select>
+
+        {% if selected_regression != "All" %}
+        <div class="regression-result">
+            <h2>{{ selected_regression }} Results</h2>
+
+            {% if regression_prediction is not none %}
+                <p>Predicted Average Movie Duration: {{ regression_prediction }} minutes</p>
+                <p>Mean Absolute Error (MAE): {{ regression_mae }}</p>
+                <p>R² Score: {{ regression_r2 }}</p>
+            {% else %}
+                <p>Not enough movie data for prediction. Please change your filters.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <button type="button" onclick="window.location.href='/'">
+            Reset Filters
+        </button>
+
+    </form>
+
+    <!-- Search and Surprise Row -->
+    <div class="tools-container">
+
+        <!-- Quick Content Search -->
+        <div class="search-section">
+            <h2>🔍 Quick Content Search</h2>
+
+            <form method="GET" action="/">
+                <input type="hidden" name="type" value="{{ selected_type }}">
+                <input type="hidden" name="genre" value="{{ selected_genre }}">
+                <input type="hidden" name="year" value="{{ selected_year }}">
+                <input type="hidden" name="country" value="{{ selected_country }}">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search title, director or actor..."
+                    value="{{ search_query }}"
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+            {% if search_query %}
+                <h3>Search Results</h3>
+
+                {% if search_results %}
+                    {% for item in search_results %}
+                        <div class="search-result">
+                            <h3>{{ item.title }}</h3>
+                            <p>Type: {{ item.type }}</p>
+                            <p>Release Year: {{ item.release_year }}</p>
+                            <p>Director: {{ item.director }}</p>
+                            <p>Cast: {{ item.cast }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No matching content found.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <!-- Surprise Me -->
+        <div class="surprise-section">
+            <h2>🎲 Surprise Me!</h2>
+            <p>Can't decide what to watch? Let us choose for you!</p>
+
+            <form method="GET" action="/">
+                <input type="hidden" name="type" value="{{ selected_type }}">
+                <input type="hidden" name="genre" value="{{ selected_genre }}">
+                <input type="hidden" name="year" value="{{ selected_year }}">
+                <input type="hidden" name="country" value="{{ selected_country }}">
+
+                <button type="submit" name="surprise" value="1">
+                    Surprise Me!
+                </button>
+            </form>
+
+            {% if surprise_item %}
+                <div class="surprise-result">
+                    <h3>{{ surprise_item.title }}</h3>
+                    <p>Type: {{ surprise_item.type }}</p>
+                    <p>Release Year: {{ surprise_item.release_year }}</p>
+                    <p>Genre: {{ surprise_item.listed_in }}</p>
+                    <p>{{ surprise_item.description }}</p>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+
+<!-- KPI Cards and Side Visual -->
+<div class="overview-container">
+
+    <div class="cards-container">
+
+        <div class="card">
+            <h2><i class="fa-solid fa-clapperboard"></i> Total Titles</h2>
+            <h3>{{ total_titles }}</h3>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-film"></i> Total Movies</h2>
+            <h3>{{ total_movies }}</h3>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-tv"></i> Total TV Shows</h2>
+            <h3>{{ total_shows }}</h3>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-clock"></i> Average Movie Duration</h2>
+            <h3>{{ movie_duration }} min</h3>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-calendar-days"></i> Average TV Seasons</h2>
+            <h3>{{ tv_seasons }} seasons</h3>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-users"></i> Total Directors</h2>
+            <h3>{{ total_directors }}</h3>
+        </div>
+
+    </div>
+
+    <div class="side-visual">
+        <img src="{{ url_for('static', filename='side_visual.png') }}"
+             alt="Cinematic Movie Screens">
+    </div>
+
+</div>
+
+    <!-- Latest Movies and TV Shows -->
+    <div class="top-lists-container">
+
+        <div class="top-list">
+            <h2>Latest 10 Movies</h2>
+            {% for movie in top_movies %}
+                <p>{{ movie.title }} ({{ movie.release_year }})</p>
+            {% endfor %}
+        </div>
+
+        <div class="top-list">
+            <h2>Latest 10 TV Shows</h2>
+            {% for show in top_shows %}
+                <p>{{ show.title }} ({{ show.release_year }})</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- Graphs -->
+    <div class="charts-row">
+
+        <div class="chart-container">
+            <h2>Movies vs TV Shows</h2>
+            <img src="{{ url_for('static', filename='type_comparison.png') }}" alt="Movies vs TV Shows">
+        </div>
+
+        <div class="chart-container">
+            <h2>Movie Duration Distribution</h2>
+            <img src="{{ url_for('static', filename='movie_duration.png') }}" alt="Movie Duration Distribution">
+        </div>
+
+        <div class="chart-container">
+            <h2>TV Show Seasons Distribution</h2>
+            <img src="{{ url_for('static', filename='tv_seasons.png') }}" alt="TV Show Seasons Distribution">
+        </div>
+
+        <div class="chart-container">
+            <h2>Rating vs Content Type</h2>
+            <img src="{{ url_for('static', filename='rating_content.png') }}" alt="Rating vs Content Type">
+        </div>
+
+        <div class="chart-container">
+            <h2>Release Year vs Content Count</h2>
+            <img src="{{ url_for('static', filename='release_year.png') }}" alt="Release Year vs Content Count">
+        </div>
+
+        <div class="chart-container">
+            <h2>Top 10 Countries</h2>
+            <img src="{{ url_for('static', filename='top_countries.png') }}" alt="Top 10 Countries">
+        </div>
+
+        <div class="chart-container">
+            <h2>Top 10 Genres</h2>
+            <img src="{{ url_for('static', filename='top_genres.png') }}" alt="Top 10 Genres">
+        </div>
+
+        <div class="chart-container">
+            <h2>Top 10 Directors</h2>
+            <img src="{{ url_for('static', filename='top_directors.png') }}" alt="Top 10 Directors">
+        </div>
+
+    </div>
+
+</body>
+</html>

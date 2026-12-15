@@ -33,18 +33,30 @@
 
     </div>
 
-    <!-- Filters -->
-    <form method="GET" action="/">
 
-        <label for="type">Content Type:</label>
+<!-- Filters -->
+<form method="GET" action="/" class="filters-form">
+
+    <!-- Content Type -->
+    <div class="filter-box">
+        <label for="type">
+            <i class="fa-solid fa-clapperboard"></i>
+            Content Type
+        </label>
 
         <select name="type" id="type" onchange="this.form.submit()">
             <option value="All" {% if selected_type == "All" %}selected{% endif %}>All</option>
             <option value="Movie" {% if selected_type == "Movie" %}selected{% endif %}>Movies</option>
             <option value="TV Show" {% if selected_type == "TV Show" %}selected{% endif %}>TV Shows</option>
         </select>
+    </div>
 
-        <label for="genre">Genre:</label>
+    <!-- Genre -->
+    <div class="filter-box">
+        <label for="genre">
+            <i class="fa-solid fa-masks-theater"></i>
+            Genre
+        </label>
 
         <select name="genre" id="genre" onchange="this.form.submit()">
             <option value="All">All Genres</option>
@@ -54,8 +66,14 @@
             <option value="Action" {% if selected_genre == "Action" %}selected{% endif %}>Action</option>
             <option value="Thriller" {% if selected_genre == "Thriller" %}selected{% endif %}>Thriller</option>
         </select>
+    </div>
 
-        <label for="year">Release Year:</label>
+    <!-- Release Year -->
+    <div class="filter-box">
+        <label for="year">
+            <i class="fa-solid fa-calendar-days"></i>
+            Release Year
+        </label>
 
         <select name="year" id="year" onchange="this.form.submit()">
             <option value="All">All Years</option>
@@ -65,8 +83,14 @@
                 </option>
             {% endfor %}
         </select>
+    </div>
 
-        <label for="country">Country:</label>
+    <!-- Country -->
+    <div class="filter-box">
+        <label for="country">
+            <i class="fa-solid fa-globe"></i>
+            Country
+        </label>
 
         <select name="country" id="country" onchange="this.form.submit()">
             <option value="All">All Countries</option>
@@ -76,26 +100,30 @@
                 </option>
             {% endfor %}
         </select>
+    </div>
 
-        {% if selected_regression != "All" %}
-        <div class="regression-result">
-            <h2>{{ selected_regression }} Results</h2>
+    <!-- Regression Result -->
+    {% if selected_regression != "All" %}
+    <div class="regression-result">
+        <h2>{{ selected_regression }} Results</h2>
 
-            {% if regression_prediction is not none %}
-                <p>Predicted Average Movie Duration: {{ regression_prediction }} minutes</p>
-                <p>Mean Absolute Error (MAE): {{ regression_mae }}</p>
-                <p>R² Score: {{ regression_r2 }}</p>
-            {% else %}
-                <p>Not enough movie data for prediction. Please change your filters.</p>
-            {% endif %}
-        </div>
+        {% if regression_prediction is not none %}
+            <p>Predicted Average Movie Duration: {{ regression_prediction }} minutes</p>
+            <p>Mean Absolute Error (MAE): {{ regression_mae }}</p>
+            <p>R² Score: {{ regression_r2 }}</p>
+        {% else %}
+            <p>Not enough movie data for prediction. Please change your filters.</p>
         {% endif %}
+    </div>
+    {% endif %}
 
-        <button type="button" onclick="window.location.href='/'">
-            Reset Filters
-        </button>
+    <!-- Reset Button -->
+    <button type="button" onclick="window.location.href='/'" class="reset-filter-btn">
+        <i class="fa-solid fa-rotate-right"></i>
+        Reset Filters
+    </button>
 
-    </form>
+</form>
 
     <!-- Search and Surprise Row -->
     <div class="tools-container">

@@ -29,9 +29,7 @@ app = Flask(__name__)
 
 
 # Load Dataset
-df = pd.read_csv(
-    "C:/Users/divya/OneDrive/Desktop/Amazon Prime Dashboard/amazon_prime_titles.csv"
-)
+df = pd.read_csv("amazon_prime_titles.csv")
 
 def apply_chart_style(ax, title, xlabel, ylabel, grid_axis="y"):
 
